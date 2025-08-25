@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submitted Profile</title>
+    <link rel="stylesheet" href="./resultCSS.css">
+    <link rel="stylesheet" href="headerCSS.css">
+    <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <a href="#" class="nav-logo">Scholr</a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="./homePage.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">Student Profile</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Assignments</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="redirectToAttendance()">Attendance</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="redirectToMarksheet()">Grade</a>
+                </li>
+                <li class="nav-item" >
+                    <a href="#" class="nav-link" id="theme-toggle">
+                        <img src="mode.png" alt="Toggle Theme" class="theme-icon" width="35" height="35">
+                    </a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+  <div class="student-profile py-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-transparent text-center">
+                        <img class="profile_img" id="passport-photo" src="" alt="profile">
+                        <h3 id="student-name" style="color:black;"></h3>
+                    </div>
+
+                    <div class="card-body">
+                        <p class="mb-0"><strong class="pr-1">Registration No:</strong><span id="registration-number"></span></p>
+                        <p class="mb-0"><strong class="pr-1">Course:</strong><span id="course"></span></p>
+                        <p class="mb-0"><strong class="pr-1">Section:</strong><span id="section"></span></p>
+                        <p class="mb-0"><strong class="pr-1">Batch:</strong><span id="batch"></span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="card shadow-sm">
+                    
+                    <div class="card-body pt-0">
+                        <table class="table table-bordered">
+                            <tr>
+                                <th width="30%">Semester</th>
+                                <td width="2%">:</td>
+                                <td id="sem"></td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Year</th>
+                                <td width="2%">:</td>
+                                <td id="year"></td>
+                            </tr>
+                            <tr>
+                                <th width="30%">10th Percentage</th>
+                                <td width="2%">:</td>
+                                <td id="tenth-percentage"></td>
+                            </tr>
+                            <tr>
+                                <th width="30%">12th Percentage</th>
+                                <td width="2%">:</td>
+                                <td id="twelfth-percentage"></td>
+                            </tr>
+                            <tr>
+                                <th width="30%">UG CGPA</th>
+                                <td width="2%">:</td>
+                                <td id="ug-cgpa"></td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Date of birth</th>
+                                <td width="2%">:</td>
+                                <td id="dob"></td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Age</th>
+                                <td width="2%">:</td>
+                                <td id="age"></td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Gender</th>
+                                <td width="2%">:</td>
+                                <td id="gender"></td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Blood Group</th>
+                                <td width="2%">:</td>
+                                <td id="blood-group"></td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Nationality</th>
+                                <td width="2%">:</td>
+                                <td id="nationality"></td>
+                            </tr>
+
+                            
+                            <tr>
+                                <th width="30%">Mobile Number</th>
+                                <td width="2%">:</td>
+                                <td id="mobile"></td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Email</th>
+                                <td width="2%">:</td>
+                                <td id="email"></td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Address</th>
+                                <td width="2%">:</td>
+                                <td id="address"></td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Social Media</th>
+                                <td width="2%">:</td>
+                                <td id="social-media"></td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Father's Name</th>
+                                <td width="2%">:</td>
+                                <td id="father-name"></td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Mother's Name</th>
+                                <td width="2%">:</td>
+                                <td id="mother-name"></td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Mother's Phone number</th>
+                                <td width="2%">:</td>
+                                <td id="mother-phone"></td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Father's Phone number</th>
+                                <td width="2%">:</td>
+                                <td id="father-phone"></td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Emergency Contact Name</th>
+                                <td width="2%">:</td>
+                                <td id="emergency-name"></td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Emergency Contact Number</th>
+                                <td width="2%">:</td>
+                                <td id="emergency-number"></td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Relationship to Emergency Contact</th>
+                                <td width="2%">:</td>
+                                <td id="relationship"></td>
+                            </tr>
+                            
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Retrieve data from local storage
+    const studentData = JSON.parse(localStorage.getItem('studentData'));
+    if (studentData) {
+
+    // Display data in the result page
+    document.getElementById('student-name').innerText = studentData.name;
+    document.getElementById('registration-number').innerText = studentData.registration;
+    document.getElementById('course').innerText = studentData.course;
+    document.getElementById('section').innerText = studentData.section;
+    document.getElementById('email').innerText = studentData.email;
+    document.getElementById('gender').innerText = studentData.gender;
+    document.getElementById('blood-group').innerText = studentData.bloodGroup;
+    document.getElementById('nationality').innerText = studentData.nationality;
+    document.getElementById('mobile').innerText = studentData.mobile;
+    document.getElementById('age').innerText = studentData.age;
+    document.getElementById('tenth-percentage').innerText = studentData.tenthPercentage;
+    document.getElementById('twelfth-percentage').innerText = studentData.twelfthPercentage;
+    document.getElementById('ug-cgpa').innerText = studentData.ugCgpa;
+    document.getElementById('emergency-name').innerText = studentData.emergencyName;
+    document.getElementById('emergency-number').innerText = studentData.emergencyNumber;
+    document.getElementById('relationship').innerText = studentData.relationship;
+    document.getElementById('father-name').innerText = studentData.fatherName;
+    document.getElementById('mother-name').innerText = studentData.motherName;
+    document.getElementById('batch').innerText = studentData.batch; // Added batch
+    document.getElementById('sem').innerText = studentData.sem; // Added semester
+    document.getElementById('year').innerText = studentData.year; // Added year
+    document.getElementById('dob').innerText = studentData.dob; // Added date of birth
+    document.getElementById('address').innerText = studentData.address; // Added address
+    document.getElementById('social-media').innerText = studentData.socialMedia; // Added social media
+    document.getElementById('mother-phone').innerText = studentData.motherPhone; // Added mother's phone
+    document.getElementById('father-phone').innerText = studentData.fatherPhone; // Added father's phone
+
+    const passportPhoto = localStorage.getItem('passportPhoto');
+        if (passportPhoto) {
+            document.getElementById('passport-photo').src = passportPhoto; // Set the source to the Base64 string
+        } else {
+            document.getElementById('passport-photo').alt = "No photo available"; // Set an alt text
+        }
+    } else {
+        console.error('Student data not found!.');
+    }
+
+    
+function redirectToMarksheet() {
+    const selectedCourse = studentData.course;
+
+    if (selectedCourse === 'mca') {
+        window.location.href = './marksSheetMCA.html'; 
+    } else if (selectedCourse === 'msc') {
+        window.location.href = './marksheetMSC.html'; 
+    } else {
+        alert('Please select a valid course.');
+    }
+}
+
+    function redirectToAttendance() {
+        const selectedCourse = studentData.course; // Get course from studentData
+        const selectedSem = studentData.sem; // Get semester from studentData
+
+    if (selectedCourse === 'mca' && selectedSem==='1') {
+        window.location.href = './semester1_attendance.html'; 
+    } else if (selectedCourse === 'mca' && selectedSem==='2') {
+        window.location.href = './semester2_attendance.html'; 
+    } else if (selectedCourse === 'mca' && selectedSem==='3') {
+        window.location.href = './semester3_attendance.html'; 
+    }else if (selectedCourse === 'mca' && selectedSem==='4') {
+        window.location.href = './semester4_attendance.html'; 
+    }else if (selectedCourse === 'msc' && selectedSem==='1') {
+        window.location.href = './msc_semester1_attendance.html'; 
+    }else if (selectedCourse === 'msc' && selectedSem==='2') {
+        window.location.href = './msc_semester2_attendance.html'; 
+    }else if (selectedCourse === 'msc' && selectedSem==='3') {
+        window.location.href = './msc_semester3_attendance.html'; 
+    }
+    
+    else {
+        alert('Please select a valid course.');
+    }
+}
+
+</script>
+<script src="headerScript.js"></script>
+
+
+
+
+
+
+</body>
+</html>

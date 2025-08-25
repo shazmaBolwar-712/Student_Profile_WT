@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Sheet</title>
+    <link rel="stylesheet" href="attendanceCSS.css">
+    <!-- Font Awesome for print icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="headerCSS.css">
+</head>
+<body>
+    <header class="header" role="banner">
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <a href="#" class="nav-logo">Scholr</a>
+            <ul class="nav-menu" role="menubar">
+                <li class="nav-item" role="menuitem">
+                    <a href="./homePage.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item" >
+                    <a href="result.html" class="nav-link ">Student Profile</a>
+                </li>
+                <li class="nav-item" >
+                    <a href="#" class="nav-link">Assignments</a>
+                </li>
+                <li class="nav-item" >
+                    <a href="#" class="nav-link active">Attendance</a>
+                </li>
+                <li class="nav-item" >
+                    <a href="#" class="nav-link" onclick="redirectToMarksheet()">Grade</a>
+                </li>
+            </li>
+            
+                <li class="nav-item" >
+                    <a href="#" class="nav-link" id="theme-toggle">
+                        <img src="mode.png" alt="Toggle Theme" class="theme-icon" width="35" height="35">
+                    </a>
+                </li>
+                
+            </ul>
+            <div class="hamburger" aria-label="Toggle navigation" tabindex="0" >
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <h1>Attendance Sheet</h1>
+        <form id="attendanceForm">
+            <div class="student-details">
+                <div class="info">
+                    <h2>Student Details</h2>
+
+                    <!-- Semester Selection -->
+                    <!-- <label>
+                        <span>Semester</span>
+                        <span>:
+                            <select id="semester" name="semester" required>
+                                <option value="0">--Select--</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                            <button type="submit">Submit</button>-->
+                            <button type="button" onclick="window.print()">
+                                <i class="fas fa-print"></i>
+                            </button>
+                        <!-- </span>
+                    </label>  -->
+
+                    <!-- Student Information -->
+                    <label><span>Student Name:</span><span id="name"></span></label>
+                    <label><span>Registration No:</span><span id="rollNo"></span></label>
+
+                    <label><span>Course:</span><span id="course"></span></label>
+                    <label><span>Semester:</span><span id="sem"></span></label>
+
+                    <label><span>Section:</span><span id="section"></span></label>
+                    <label><span>Batch:</span><span id="batch"></span></label>
+                </div>
+
+                <!-- Subject Attendance Table -->
+                <h3>Subject Attendance</h3>
+                <div class="subject-attendance">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject Code</th>
+                                <th>Subject</th>
+                                <th>Total Classes</th>
+                                <th>Total Present</th>
+                                <th>Total Absent</th>
+                                <th>Attendance (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mcaSubjects">
+                            <tr>
+                                <td>MCA221</td>
+                                <td>COMPUTER NETWORKS & PROTOCOLS</td>
+                                <td class="total-classes">48</td>
+                                <td class="total-present">46</td>
+                                <td class="total-absent">2</td>
+                                <td class="attendance-percentage"></td>
+                            </tr>
+                            <tr>
+                                <td>MCA222</td>
+                                <td>OBJECT ORIENTED PROGRAMMING USING JAVA</td>
+                                <td class="total-classes">48</td>
+                                <td class="total-present">45</td>
+                                <td class="total-absent">3</td>
+                                <td class="attendance-percentage"></td>
+                            </tr>
+                            <tr>
+                                <td>MCA223</td>
+                                <td>DATABASE MANAGEMENT SYSTEM</td>
+                                <td class="total-classes">48</td>
+                                <td class="total-present">42</td>
+                                <td class="total-absent">6</td>
+                                <td class="attendance-percentage"></td>
+                            </tr>
+                            <tr>
+                                <td>MCA224</td>
+                                <td>OPERATING SYSTEM</td>
+                                <td class="total-classes">48</td>
+                                <td class="total-present">44</td>
+                                <td class="total-absent">4</td>
+                                <td class="attendance-percentage"></td>
+                            </tr>
+                            <tr>
+                                <td>MCA225</td>
+                                <td>DATA STRUCTURES AND ALGORITHM</td>
+                                <td class="total-classes">12</td>
+                                <td class="total-present">10</td>
+                                <td class="total-absent">2</td>
+                                <td class="attendance-percentage"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Lab Attendance Table -->
+                <h3>Lab Attendance</h3>
+                <div class="lab-attendance">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Lab Code</th>
+                                <th>Lab</th>
+                                <th>Total Classes</th>
+                                <th>Total Present</th>
+                                <th>Total Absent</th>
+                                <th>Attendance (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mcaLabs">
+                            <tr>
+                                <td>MCA231</td>
+                                <td>OBJECT ORIENTED PROGRAMMING USING JAVA LAB</td>
+                                <td class="total-classes">12</td>
+                                <td class="total-present">11</td>
+                                <td class="total-absent">1</td>
+                                <td class="attendance-percentage"></td>
+                            </tr>
+                            <tr>
+                                <td>MCA232</td>
+                                <td>DATA STRUCTURES AND ALGORITHMS LAB</td>
+                                <td class="total-classes">12</td>
+                                <td class="total-present">10</td>
+                                <td class="total-absent">2</td>
+                                <td class="attendance-percentage"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </form>
+    </div>
+    <script src="headerScript.js"></script>
+    <script src="attendanceScriptMCA.js"></script>
+
+    
+</body>
+</html>

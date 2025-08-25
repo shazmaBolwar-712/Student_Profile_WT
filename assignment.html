@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+    <meta name="viewport" initial scale="1.0" content="width=device-width">
+    <link rel="stylesheet" href="uploadstyle.css">
+    <head>
+        <title>student portal</title>
+    </head>
+    <body>
+        <h1>STUDENT PORTAL</h1>
+        <h2>ASSIGNMENT SUBMISSION</h2>
+        <div class="container">
+        <form method="post" name="student" id="student" onsubmit="return validateForm()">
+            
+        <div class="name">
+            <label for="name">Enter your name:</label>
+            <input type="text" name="name" id="name" maxlength="50" required><br>
+        </div>
+        <br>
+        <div class="regno">
+            <label for="regno">Enter Registration Number:</label>
+            <input type="text" id="regno" name="regno"  maxlength="10" required><br>
+        </div>
+        <br>
+        <div class="section">
+            <label for="section">Enter your Section:</label>
+            <input type="text" id="section" name="section" maxlength="50" required><br>
+        </div>
+        <br>
+        <div class="subject">
+            <label for="subject">Subject Name:</label>
+            <input type="text" id="subject" maxlength="100" required><br>
+        </div>
+        <br>
+        <div class="title">
+            <label for="title">Assignment title:</label>
+            <input type="text" id="title" maxlength="100" required><br>
+        </div>
+        <br>
+        <div class="file">
+            <label for="file">Upload File:</label>
+            <input type="file" id="file" url="" required><br>
+        </div>
+        <br>
+        <div id="submit-container">
+            <button type="submit" value="submit assignment" id="submit" aria-label="close">Submit Assignment</button>
+        </div>
+        </form>
+        </div>
+        <script>
+            function validateForm(){
+                var name=document.getElementById("name").value.trim();
+                var regno= document.getElementById("regno").value.trim();
+                var section= document.getElementById("section").value.trim();
+                var subject = document.getElementById("subject").value.trim();
+                var title= document.getElementById("title").value.trim();
+                var file= document.getElementById("file").value.trim();
+
+                var namePattern = /^[A-Za-z\s]{2,}$/;
+                var regnoPattern = /^[A-Za-z0-9]{10}$/;
+                var sectionPattern =/^(0-9)[A-Za-z]{5,}$/;
+                var subjectPattern = /.{2,}/;
+                var titlePattern = /.{3,}/;
+
+                
+                if (!namePattern.test(name)) {
+                    alert("Please enter a valid name (at least 2 characters, alphabets, and spaces only).");
+                    return false;
+                }
+
+                if (!regnoPattern.test(regno)) {
+                    alert("Please enter a valid registration number (exactly 10 alphanumeric characters).");
+                    return false;
+                }
+
+                
+                if (!sectionPattern.test(section)) {
+                    alert("Please enter a valid section.");
+                    return false;
+                }
+
+                
+                if (!subjectPattern.test(subject)) {
+                    alert("Subject name must be at least 2 characters long.");
+                    return false;
+                }
+
+                
+                if (!titlePattern.test(title)) {
+                    alert("Assignment title must be at least 3 characters long.");
+                    return false;
+                }
+
+                
+                if (file === "") {
+                    alert("Please upload a file.");
+                    return false;
+                }
+                alert("Submitted successfully");
+                document.getElementById("student").reset();
+                return false;
+
+                 if (name == "" || regno === "" || section === "" || subject === "" || title === "" || file === "") {
+                    alert("please enter all the details");
+                }
+            }
+        </script>
+    </body>
+</html>

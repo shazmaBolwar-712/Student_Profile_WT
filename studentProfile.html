@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile</title>
+    <link rel="stylesheet" href="./studentCss.css">
+    <link rel="stylesheet" href="headerCSS.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header" role="banner">
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <a href="#" class="nav-logo">Scholr</a>
+            <ul class="nav-menu" role="menubar">
+                <li class="nav-item" role="menuitem">
+                    <a href="./homePage.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item" >
+                    <a href="#" class="nav-link active">Student Profile</a>
+                </li>
+                <li class="nav-item" >
+                    <a href="#" class="nav-link">Assignments</a>
+                </li>
+                <li class="nav-item" >
+                    <!-- <a href="#" class="nav-link" onclick="redirectToAttendance()">Attendance</a> -->
+                    <a href="#" class="nav-link">Attendance</a>
+                </li>
+                <li class="nav-item" >
+                    <!-- <a href="#" class="nav-link" onclick="redirectToMarksheet()">Grade</a> -->
+                    <a href="#" class="nav-link">Grade</a>
+                </li>
+                <li class="nav-item" >
+                    <a href="#" class="nav-link" id="theme-toggle">
+                        <img src="mode.png" alt="Toggle Theme" class="theme-icon" width="35" height="35">
+                    </a>
+                </li>
+            </ul>
+            <div class="hamburger" aria-label="Toggle navigation" tabindex="0" >
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+    <main id="main" class="container" role="main">
+    
+        
+        <form id="student-form"> 
+            <fieldset>
+                <legend>Academic Information</legend>
+                <div class="input-container">
+                    <label for="reg">Enter your Registration number:<span class="required-star">*</span></label>
+                    <label for="course">Select your course:</label>
+                    <label for="year">Academic Year:</label>
+
+
+                    <input type="text" id="reg" placeholder="Registration Number" required title="Enter your registration number">
+                    <select id="course" aria-required="true" title="Choose your course">
+                        <option value="msc">MSc</option>
+                        <option value="mca">MCA</option>
+                    </select>
+                    <select id="year" aria-required="true" title="Select your academic year">
+                        <option value="1">Year 1</option>
+                        <option value="2">Year 2</option>
+                    </select>
+
+
+                    <label for="sem">Semester:<span class="required-star">*</span></label>
+                    <label for="batch">Batch:</label>
+                    <label for="section">Section:</label>
+
+
+                    <select id="sem" aria-required="true" title="Select your semester">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                    </select>
+                    
+                    <select id="batch" aria-required="true" title="Select your batch">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                    
+                    <select id="section" aria-required="true" title="Select your section">
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                    </select>
+
+                    <!-- <input type="text" id="sem" placeholder="Semester" required title="Enter your semester">
+                    <input type="text" id="batch" placeholder="Batch" title="Enter your batch">
+                    <input type="text" id="section" placeholder="Section" title="Enter your section"> -->
+
+                    <label for="tenth-percentage">10th Percentage:</label>
+                    <label for="twelfth-percentage">12th Percentage:</label>
+                    <label for="ug-cgpa">UG CGPA:<span class="required-star">*</span></label>
+
+                    <input type="number" id="tenth-percentage" placeholder="Enter 10th Percentage" min="0" max="100"  title="Enter your 10th grade percentage">
+                    <input type="number" id="twelfth-percentage" placeholder="Enter 12th Percentage" min="0" max="100"  title="Enter your 12th grade percentage">
+                    <input type="number" id="ug-cgpa" placeholder="Enter UG CGPA" step="0.01" min="0" required title="Enter your undergraduate CGPA">
+                </div>
+                <br>
+                <br>
+            </fieldset>
+
+            <fieldset style="margin-top: 5em;">
+                <legend>Personal Information</legend>
+                <div class="input-container">
+                    
+                    <label for="name">Enter your name:<span class="required-star">*</span></label>
+                    <label for="email">Enter your email Id:</label>
+                    <label for="dob">Date of birth:</label>
+                    
+                    
+                    <input type="text" id="name" placeholder="Name" pattern="[A-Za-z\s]+" title="Please enter letters only" required>
+                    <input type="email" id="email" placeholder="Email" title="Enter your email address">
+                    <input type="date" id="dob" title="Select your date of birth">
+                    
+                    
+                    <label for="mobile">Present Mobile Number:<span class="required-star">*</span></label>
+                    <label for="age">Enter your age:</label>
+                    <label for="gender" style="display: inline;">Gender:</label>
+                    
+                    
+                    <input type="tel" id="mobile" placeholder="10-digit mobile number" pattern="[0-9]{10}"  required title="Enter your 10-digit mobile number">
+                    <input type="number" id="age" placeholder="Age" title="Enter your age">
+                    
+                    <div class="gender-options" >
+                        <div>
+                            <input type="radio" id="male" name="gender" value="male">
+                            <label for="male">Male</label>
+                        </div>
+                        
+                        <div>
+                            <input type="radio" id="female" name="gender" value="female">
+                            <label for="female">Female</label>
+                        </div>
+                        
+                        <div>
+                            <input type="radio" id="other" name="gender" value="other">
+                            <label for="other">Other</label>
+                        </div>
+                    </div>
+                    <label for="address">Address:</label>
+                    <label for="nationality">Nationality:</label>
+                    <label for="blood-group">Blood Group:</label>
+
+
+                    <textarea id="address" placeholder="Address" aria-required="true" title="Enter your address"></textarea>
+                    <input type="text" id="nationality-search" placeholder="Search nationality..." onkeyup="filterNationalities()" list="nationalities" title="Search for your nationality">
+                    <datalist id="nationalities">
+                        <option value="Afghan">
+                        <option value="Albanian">
+                        <option value="Algerian">
+                        <option value="American">
+                        <option value="Argentinian">
+                        <option value="Armenian">
+                        <option value="Australian">
+                        <option value="Austrian">
+                        <option value="Bahraini">
+                        <option value="Bangladeshi">
+                        <option value="Belarusian">
+                        <option value="Belgian">
+                        <option value="Brazilian">
+                        <option value="Bulgarian">
+                        <option value="Canadian">
+                        <option value="Chilean">
+                        <option value="Chinese">
+                        <option value="Colombian">
+                        <option value="Croatian">
+                        <option value="Cuban">
+                        <option value="Cypriot">
+                        <option value="Czech">
+                        <option value="Danish">
+                        <option value="Egyptian">
+                        <option value="Finnish">
+                        <option value="French">
+                        <option value="German">
+                        <option value="Greek">
+                        <option value="Hong Kong">
+                        <option value="Hungarian">
+                        <option value="Indian">
+                        <option value="Indonesian">
+                        <option value="Iranian">
+                        <option value="Irish">
+                        <option value="Israeli">
+                        <option value="Italian">
+                        <option value="Japanese">
+                        <option value="Jordanian">
+                        <option value="Kenyan">
+                        <option value="Korean">
+                        <option value="Mexican">
+                        <option value="Moroccan">
+                        <option value="Nepalese">
+                        <option value="Nigerian">
+                        <option value="Norwegian">
+                        <option value="Pakistani">
+                        <option value="Peruvian">
+                        <option value="Filipino">
+                        <option value="Polish">
+                        <option value="Portuguese">
+                        <option value="Romanian">
+                        <option value="Russian">
+                        <option value="Saudi Arabian">
+                        <option value="Singaporean">
+                        <option value="South African">
+                        <option value="Spanish">
+                        <option value="Swedish">
+                        <option value="Swiss">
+                        <option value="Taiwanese">
+                        <option value="Thai">
+                        <option value="Turkish">
+                        <option value="Ukrainian">
+                        <option value="British">
+                        <option value="Vietnamese">
+                        <option value="Other">
+                    </datalist>
+                    
+
+                    <select id="blood-group" aria-required="true" title="Select your blood group">
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+
+                    <label for="passport-photo">Passport Size Photo:<span class="required-star">*</span></label>
+                    <label for="social-media">Social Media Profile Links:</label>
+                    <label for="father-name">Father's Name:<span class="required-star">*</span></label>
+
+                    <input type="file" id="passport-photo" accept="image/*" required title="Upload your passport size photo">
+                    <input type="url" id="social-media" placeholder="e.g., LinkedIn, Facebook" title="Enter your social media profile links">
+                    <input type="text" id="father-name" placeholder="Father's Name" required pattern="[A-Za-z\s]+" title="Please enter letters only">
+
+                    <label for="mother-name">Mother's Name:<span class="required-star">*</span></label>
+                    <label for="father-phone">Father's Phone Number:<span class="required-star">*</span></label>
+                    <label for="mother-phone">Mother's Phone Number:<span class="required-star">*</span></label>
+
+                    <input type="text" id="mother-name" placeholder="Mother's Name"  pattern="[A-Za-z\s]+" title="Please enter letters only" required>
+                    <input type="tel" id="father-phone" placeholder="Father's Phone Number" pattern="[0-9]{10}" required title="Enter father's 10-digit phone number">
+                    <input type="tel" id="mother-phone" placeholder="Mother's Phone Number" pattern="[0-9]{10}" required title="Enter mother's 10-digit phone number">
+
+                    <label for="emergency-name">Emergency Contact Name:<span class="required-star">*</span></label>
+                    <label for="emergency-number">Emergency Contact Number:<span class="required-star">*</span></label>
+                    <label for="relationship">Relationship to Emergency Contact:<span class="required-star">*</span></label>
+
+
+                    <input type="text" id="emergency-name" placeholder="Emergency Contact Name" pattern="[A-Za-z\s]+" title="Please enter letters only" required>
+                    <input type="tel" id="emergency-number" placeholder="Emergency Contact Number" pattern="[0-9]{10}" required title="Enter emergency contact's 10-digit phone number">
+                    
+                    
+                    <select id="relationship" onchange="showOtherInput()" required title="Select relationship to emergency contact">
+                        <option value="">Select Relationship</option>
+                        <option value="Parent">Parent</option>
+                        <option value="Sibling">Sibling</option>
+                        <option value="Spouse">Spouse</option>
+                        <option value="Friend">Friend</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <br>
+                    <br>
+
+                    <div style="grid-column: 3; grid-row: span 2;">
+                    <div id="other-relationship-container" style="display:none; margin-top: 10px; position:absolute; ">
+                        
+                        <input type="text" id="other-relationship" placeholder="Specify other relationship" title="Specify the relationship if selected 'Other'">
+                    </div>
+                   </div>
+                </div>
+            </fieldset>
+            <div class="button-container">
+                <button class="button" type="submit" id="submit" accesskey="s" title="Save the form (Alt + S)">Save</button>
+                <button class="button" type="reset" id="reset" accesskey="r" title="Reset the form (Alt + R)">Reset</button>
+            </div>
+        
+        </form>
+    </main>
+    </div>
+    <script src="./studentScript.js"></script>
+        <script src="headerScript.js"></script>
+
+
+    
+    
+</body>
+</html>

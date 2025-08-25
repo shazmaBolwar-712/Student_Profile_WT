@@ -1,0 +1,221 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,500;1,400&display=swap');
+
+:root {
+    --legend-color: #000; /* Default for light mode */
+}
+
+.dark-mode {
+    --legend-color: #E0E0E0; /* For dark mode */
+}
+
+legend {
+    color: var(--legend-color);
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+    font-family: 'Roboto', sans-serif;
+}
+
+li {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+
+.header {
+    border-bottom: 1px solid #E2E8F0;
+    
+    background-color: #001F3F;
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    right: 0; 
+    z-index: 1000; 
+}
+
+
+body {
+    padding-top: 80px; /* Adjust this value based on your header height */
+}
+
+.header .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 1.5rem;
+}
+
+.hamburger {
+    display: none;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    -webkit-transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;
+    /* background-color: #101010; */
+    background-color: #fff;
+}
+
+.header .nav-menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header .nav-item {
+    margin-left: 5rem;
+}
+
+.header .nav-link {
+    /* font-size: 1.6rem; */
+    font-size: 2rem;
+    font-weight: 400;
+    /* color: #475569; */
+    color: #fff;
+    /* change */
+}
+
+.header .nav-link:hover {
+    color: #FFE700;
+}
+
+.header .nav-logo {
+    /* font-size: 2.1rem; */
+    font-size: 3rem;
+    font-weight: 500;
+    /* color: #482ff7; */
+    color: #fff;
+}
+.header .nav-link.active {
+    font-weight: bold;  
+    color: #FFE700;   
+}
+
+@media only screen and (max-width: 768px) {
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 5rem;
+        flex-direction: column;
+        /* background-color: #fff; */
+        
+       /* background-color: #222; */
+
+       background-color: #001F3F;
+        width: 100%;
+        border-radius: 10px;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow:
+            0 10px 27px rgba(0, 0, 0, 0.05);
+
+            
+    }
+
+
+    .header .nav-link {
+        color: #fff;
+    }
+
+    .header .nav-menu.active {
+        left: 0;
+    }
+
+    .header .nav-item {
+        margin: 2.5rem 0;
+    }
+
+    .hamburger {
+        display: block;
+        cursor: pointer;
+    }
+
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .hamburger.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+}
+
+
+body.dark-mode {
+    background-color: #001F3F; /* Dark background */
+    color: #ffffff; /* Light text color */
+}
+
+.header.dark-mode {
+    background-color: #1e1e1e; /* Dark header */
+    border-bottom: 1px solid #444; /* Darker border */
+}
+
+.header.dark-mode .nav-link {
+    color: #ffffff; /* Light link color */
+}
+
+.header.dark-mode .nav-link:hover {
+    color: #ffe700; /* Highlight color on hover */
+}
+
+.header.dark-mode .nav-logo {
+    color: #ffffff; /* Light logo color */
+}
+
+.dark-mode legend {
+    color: #ffffff; /* Text color for dark mode */
+    background-color: rgba(0, 0, 0, 0.7); /* Dark background with some transparency */
+    padding: 7px; /* Add some padding */
+    border-radius: 4px; /* Optional: rounded corners */
+
+}
+
+.dark-mode fieldset {
+    color: #000; /* Keep text black in dark mode */
+    border: 1px solid #444; /* Darker border */
+}
+
+.dark-mode .button {
+    background-color: #0056b3; /* Darker button color */
+    color: #ffffff; /* Keep text color white for contrast */
+}
+
+.dark-mode .button:hover {
+    background-color: #004494; /* Even darker on hover */
+}
+
+
+.theme-icon {
+    transition: transform 0.3s ease; /* Add transition for smooth animation */
+}
+
+#theme-toggle:hover .theme-icon {
+    transform: scale(1.1); /* Scale up on hover */
+}
+
+.dark-mode #theme-toggle .theme-icon {
+    transform: rotate(180deg); /* Rotate icon when in dark mode */
+}

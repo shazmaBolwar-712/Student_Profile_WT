@@ -1,0 +1,153 @@
+body {
+    color: black;
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+a:hover {
+    cursor: pointer;
+}
+
+.container {
+    margin: 20px 50px;
+}
+
+.required-star {
+    color: red;
+    margin-left: 5px;
+}
+
+.input-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 15px; 
+    padding: 0;
+}
+
+.input-container label {
+    display: block; 
+    margin-top: 15px;
+    font-size: 1.4rem;
+}
+
+fieldset {
+    background-color: rgba(255, 255, 255, 0.8);
+    border: 1px solid black; 
+    padding: 20px; 
+    margin-top: 1em; 
+}
+
+legend {
+    font-size: 1.8rem; 
+    font-weight: bold; 
+    padding: 0 10px; 
+}
+
+.input-container input {
+    border: 1px solid black;
+    height: 40px;
+    padding-left: 10px;
+    width: auto;
+    box-sizing: border-box;
+    font-size: 1.4rem;
+}
+
+.input-container select {
+    height: 40px; /* Ensure all selects have consistent height */
+}
+
+.gender-options {
+    display: flex;
+    gap: 19px;
+    align-items: center;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center; 
+    margin-top: 30px; 
+}
+
+.button {
+    height: 40px;
+    width: 400px;
+    margin: 20px; 
+    margin-left: 0; 
+    font-size: 1.4rem;
+    background-color: #001F3F;
+    color: white;
+    border: none; /* Remove default border */
+    border-radius: 5px; /* Add rounded corners */
+    cursor: pointer; /* Change cursor on hover */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.button:hover {
+    background-color: #0056b3; /* Change background color on hover */
+    transform: translateY(-2px); /* Lift the button slightly */
+}
+
+.button:active {
+    transform: translateY(1px); /* Press down effect */
+}
+
+
+@media (max-width: 768px) {
+    .container {
+        margin: 10px;
+    }
+
+    fieldset {
+        padding: 15px; /* Adjust padding for fieldsets */
+    }
+
+    .input-container {
+        display: flex; /* Use flex for stacking */
+        flex-direction: column; /* Stack inputs vertically */
+    }
+    label[for="gender"] {
+        display: none !important; /* Force hide the specific gender label */
+    }
+
+    .input-container label {
+        display: none; /* Hide labels in mobile view */
+    }
+
+    .input-container input,
+    .input-container select,
+    .input-container textarea {
+        width: 100%; /* Full width inputs */
+        margin-top: 5px; /* Space between label and input */
+    }
+    .input-container select {
+        height: 50px; /* Adjust the height as needed */
+        font-size: 1.4rem; /* Ensure the font size is consistent */
+    }
+
+    .button {
+        width: 100%; /* Full width buttons */
+        margin: 10px 0; /* Adjust margin */
+    }
+
+    .gender-options {
+        flex-direction: column; /* Stack gender options vertically */
+        align-items: flex-start; /* Align items to the start */
+    }
+    .gender-options label {
+        display: inline; /* Ensure gender option labels are displayed */
+    }
+    .gender-options input[type="radio"] {
+        width: 20px; /* Set a specific width */
+        height: 20px; /* Set a specific height */
+        margin-right: 10px; /* Space between radio button and label */
+    }
+
+    .button{
+        width:200px;
+        margin-right:1em;
+    }
+}

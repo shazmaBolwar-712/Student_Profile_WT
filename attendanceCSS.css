@@ -1,0 +1,242 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+     color: #333;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    font-size: 16px;
+
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1700px;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+h1, h2, h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: black;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.student-details {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.info {
+    padding: 20px;
+    background-color: #f9f9f9;
+   box-shadow: 0 5px 15px rgba(97, 89, 89, 0.1);
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin: 20px 0;
+   
+}
+
+.info label {
+    display: block ;
+    margin-bottom: 10px;
+    font-size: 16px;
+    justify-content: space-between;
+    width: 100%;
+    padding: 5px 0;
+    font-weight: bold;
+    color: black;
+    transition: color 0.3s ease;
+    
+}
+
+.info label span:first-child {
+    display: inline-block;
+    width: 150px; /* Fixed width for the label part */
+    text-align: left;
+    margin-right: 20px; /* Space between label and value */
+    
+}
+
+
+
+.info label span:last-child {
+    text-align: left; /* Align value to left */
+}
+
+
+.info b, .info select {
+    margin-right: 20px;
+}
+
+select {
+    display:inline;
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fff;
+    margin-bottom: 10px;
+}
+
+.info label::after {
+    content:'';
+    flex: 1;
+    margin: 0 10px;
+}
+.subject-attendance, .lab-attendance {
+    width: 100%;
+    overflow-x: auto; /* Allows horizontal scroll on small screens */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+table thead {
+    background-color: #34495e;
+    color: #ffffff;
+}
+
+table th, table td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+table tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+table td {
+    color: #34495e;
+}
+th{
+    color:white;
+}
+
+table td:last-child {
+    font-weight: bold;
+}
+
+button[type="submit"] {
+    background-color: #34495e; /* Light blue color */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button[type="button"] {
+    position: absolute;
+    top: 90px;  /* Adjust the top distance as needed */
+    right: 20px;
+    color:  #34495e;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    width:50;
+    cursor: pointer;
+    margin-left: 10px; /* Spacing between buttons */
+    transition: background-color 0.3s ease;
+
+}
+
+button[type="button"]:hover{
+    background-color: #001F3F;
+}
+
+
+
+
+/* For mobile devices (max-width: 600px) */
+@media screen and (max-width: 600px) {
+    .info {
+        padding: 10px;
+        font-size: 14px;
+        margin: 10px 0;
+    }
+
+    .info label {
+        display: block;
+        margin-bottom: 10px;
+    }
+}
+/* For tablet devices (min-width: 601px and max-width: 992px) */
+@media screen and (min-width: 601px) and (max-width: 992px) {
+    .info {
+        padding: 15px;
+        font-size: 16px;
+        margin: 15px 0;
+    }
+
+    .info label {
+        display: inline-block;
+        width: 48%;
+        margin-bottom: 15px;
+    }
+}
+/* For large screen devices (min-width: 993px) */
+@media screen and (min-width: 993px) {
+    .info {
+        padding: 20px;
+        font-size: 18px;
+        margin: 20px 0;
+    }
+
+    .info label {
+        display: inline-block;
+        width: 30%;
+        margin-bottom: 20px;
+    }
+}
+
+/* Responsive adjustments for mobile devices */
+@media screen and (max-width: 600px) {
+    .info label {
+        display: block;
+        font-size: 14px;
+    }
+
+    .subject-attendance table, 
+    .lab-attendance table {
+        min-width: 600px; /* Ensures table is wide enough to scroll on mobile */
+    }
+}
+
+/* Tablet view adjustments */
+@media screen and (min-width: 601px) and (max-width: 992px) {
+    .info {
+        padding: 15px;
+        font-size: 16px;
+    }
+
+    .subject-attendance table, 
+    .lab-attendance table {
+        min-width: 700px; /* Adjust table width for tablet view */
+    }
+}
+
+/* Large screen adjustments */
+@media screen and (min-width: 993px) {
+    .info {
+        padding: 20px;
+        font-size: 18px;
+    }
+}

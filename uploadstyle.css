@@ -1,0 +1,70 @@
+body {
+    background-color: white;
+    padding: 10px;
+    width: 100%;
+    height: 90%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background-image: url(bguplod.jpg);
+}
+
+h1,
+h2 {
+    color: white;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 30px;
+    text-shadow: 2px 2px 5px black, -2px -2px 3px rgb(172, 172, 231);
+}
+
+.container {
+    padding: 20px;
+    background-image: linear-gradient(rgba(227, 213, 213, 0.55), rgba(231, 204, 204, 0.55));
+    border-radius: 10px;
+    width: 600px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    margin-left: 3%;
+    font-weight: bold;
+}
+
+label {
+    width: 160px;
+    margin-right: 50px;
+    text-align: right;
+}
+
+input[type="text"] {
+    padding: 5px;
+    width: 200px;
+    height: 10px;
+}
+
+.name,
+.section,
+.regno,
+.subject,
+.title,
+.file {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+#submit-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+#submit {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color:rgb(24, 24, 97);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}

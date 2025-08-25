@@ -1,0 +1,6 @@
+https://compose.mail.yahoo.com/?body=
+
+https://twitter.com/intent/tweet?url=&text=&via=
+
+https://www.linkedin.com/shareArticle?url=&title=
+
